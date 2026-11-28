@@ -439,7 +439,7 @@ class BlackScholes(ContinuousPricingModel):
         r: Real | np.ndarray | None = None,
         sigma: Real | np.ndarray | None = None,
         option_type: Literal["call", "put"] = "call",
-        greek: Literal["delta", "theta", "gamma"] | None = None,
+        greek: Literal["delta", "theta", "gamma", "vega"] | None = None,
     ) -> Real | np.ndarray:
         """Compute the Black-Scholes formulas for the price or Greeks of a European call or put option.
 
@@ -461,7 +461,7 @@ class BlackScholes(ContinuousPricingModel):
             The volatility of the underlying asset
         option_type : Literal["call", "put"], default="call"
             The option type.
-        greek : Literal["delta", "theta", "gamma"] | None, default=None
+        greek : Literal["delta", "theta", "gamma", "vega"] | None, default=None
             The type of Greek to return. If `None`, the price is returned.
 
         Returns
@@ -581,6 +581,9 @@ class BlackScholes(ContinuousPricingModel):
             elif greek == "gamma":
                 result = f(d_plus) / (S * sigma * np.sqrt(t_safe))
 
+            elif greek == "vega":
+                result = S * np.sqrt(t_safe) * f(d_plus)
+
             else:
                 result = S * F(d_plus) - K * np.exp(-r * t_safe) * F(d_neg)
 
@@ -595,6 +598,9 @@ class BlackScholes(ContinuousPricingModel):
 
             elif greek == "gamma":
                 result = f(d_plus) / (S * sigma * np.sqrt(t_safe))
+
+            elif greek == "vega":
+                result = S * np.sqrt(t_safe) * f(d_plus)
 
             else:
                 result = K * np.exp(-r * t_safe) * F(-d_neg) - S * F(-d_plus)
@@ -612,6 +618,9 @@ class BlackScholes(ContinuousPricingModel):
 
             elif greek == "gamma":
                 limit = np.where(atm, np.inf, 0.0)
+
+            elif greek == "vega":
+                limit = np.zeros_like(result, dtype=float)
 
             else:
                 limit = np.maximum(S - K, 0) if call else np.maximum(K - S, 0)
