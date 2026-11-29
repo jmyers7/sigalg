@@ -102,7 +102,20 @@ In addition to the tutorials below, the API Reference contains many examples of 
     1. The value process $V_t$ of the replicating portfolio must have two properties: First, at maturity $T$ the value $V_T$ must equal the payoff of the option. Second, the portfolio must be *self-financing*, in the sense that $V_{t+1} = (1+r) B_t + S_{t+1} \Delta_t$.
     2. The no-arbitrage condition guarnatees the existence of an *equivalent martingale measure* $Q$ (also called a *risk-neutral measure*) such that the discounted price process of the option is a martingale.
 
-=== "Trinomial pricing models"
+=== "Pricing a bull spread with a minimal-entropy martingale measure"
+    ```python
+    --8<-- "memm.py"
+    ```
+
+    1. Define an at-the-money European call option.
+    2. Define an out-of-the-money European call option.
+    3. The *bull spread* is a portfolio consising of a long position in an at-the-money call and a short position in an out-of-the-money call.
+    4. SigAlg parametrizes the equivalent martingale measures (EMMs) of a trinomial model with real numbers $\theta$ in the open interval $(0,1)$.
+    5. $P$ is the real-world measure of the model.
+    6. Peform a grid search to find the EMM $Q$ that minimizes the Kullback-Leibler divergence $D(Q\parallel P)$.
+    7. Print the minimal-entropy price of the spread.
+
+=== "Pricing an American option using trinomial trees"
     ```python
     --8<-- "trinomial-pricing.py"
     ```
