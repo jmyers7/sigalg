@@ -69,7 +69,7 @@ class BlackScholes(ContinuousPricingModel):
     Print the payoffs of the option.
 
     >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-    European option 'Phi':
+    Claim 'Phi':
     t      0.0  0.5  1.0  1.5        2.0
     omega
     0      0.0  0.0  0.0  0.0  10.763155
@@ -192,7 +192,7 @@ class BlackScholes(ContinuousPricingModel):
         Print the payoffs of the option.
 
         >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'Phi':
+        Claim 'Phi':
         t      0.0  0.5  1.0  1.5        2.0
         omega
         0      0.0  0.0  0.0  0.0  10.763155
@@ -341,7 +341,7 @@ class BlackScholes(ContinuousPricingModel):
         Print the payoffs of the option.
 
         >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'Phi':
+        Claim 'Phi':
         t      0.0  0.5  1.0  1.5    2.0
         omega
         0      0.0  0.0  0.0  0.0  11.99
@@ -443,12 +443,12 @@ class BlackScholes(ContinuousPricingModel):
     ) -> Real | np.ndarray:
         """Compute the Black-Scholes formulas for the price or Greeks of a European call or put option.
 
-        This method may be called either as a class method, in which case explicit parameters like the current price and time to maturity must be passed, or the method may be called on an instance of `BlackScholes` with an explict European option passed as the `claim` parameter.
+        This method may be called either as a class method, in which case explicit parameters like the current price and time to maturity must be passed, or the method may be called on an instance of `BlackScholes` with an explict Claim passed as the `claim` parameter.
 
         Parameters
         ----------
         claim : EuropeanOption | None, default=None
-            The European option. If not given, the pricing parameters below must be given.
+            The Claim. If not given, the pricing parameters below must be given.
         t : Real | Index | np.ndarray | None, default=None
             The time to maturity of the option.
         S : Real | np.ndarray | None, default=None
@@ -686,7 +686,7 @@ class BlackScholes(ContinuousPricingModel):
         Print the payoffs of the option.
 
         >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'Phi':
+        Claim 'Phi':
         t      0.0  0.5  1.0  1.5        2.0
         omega
         0      0.0  0.0  0.0  0.0  74.833844
@@ -753,7 +753,7 @@ class BlackScholes(ContinuousPricingModel):
         StochasticProcess,
         StochasticProcess,
     ]:
-        """Compute the Delta-hedging portfolio for a given European option.
+        """Compute the Delta-hedging portfolio for a given Claim.
 
         Parameters
         ----------

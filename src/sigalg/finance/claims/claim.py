@@ -630,7 +630,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> Phi_call = Claim.european_option(strike=K, model=S, option_type="call", name="Phi_call")
         >>> print(Phi_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'Phi_call':
+        Claim 'Phi_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -646,7 +646,7 @@ class Claim(StochasticProcess):
 
         >>> Phi_put = Claim.european_option(strike=K, model=S, option_type="put", name="Phi_put")
         >>> print(Phi_put)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'Phi_put':
+        Claim 'Phi_put':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0   0.0
@@ -750,7 +750,7 @@ class Claim(StochasticProcess):
         ...     strike=K, model=S, option_type="call", early_exercise=False, name="Phi_call_no_early"
         ... )
         >>> print(Phi_call_no_early)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'Phi_call_no_early':
+        Claim 'Phi_call_no_early':
         t        0    1    2       3
         omega
         0      0.0  0.0  0.0  16.025
@@ -768,7 +768,7 @@ class Claim(StochasticProcess):
         ...     strike=K, model=S, option_type="call", early_exercise=True, name="Phi_call_early"
         ... )
         >>> print(Phi_call_early)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'Phi_call_early':
+        Claim 'Phi_call_early':
         t        0    1          2       3
         omega
         0      0.0  5.0  10.333333  16.025
@@ -786,7 +786,7 @@ class Claim(StochasticProcess):
         ...     strike=K, model=S, option_type="put", early_exercise=False, name="Phi_put_no_early"
         ... )
         >>> print(Phi_put_no_early)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'Phi_put_no_early':
+        Claim 'Phi_put_no_early':
         t        0    1    2       3
         omega
         0      0.0  0.0  0.0   0.000
@@ -804,7 +804,7 @@ class Claim(StochasticProcess):
         ...     strike=K, model=S, option_type="put", early_exercise=True, name="Phi_put_early"
         ... )
         >>> print(Phi_put_early)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'Phi_put_early':
+        Claim 'Phi_put_early':
         t        0    1         2       3
         omega
         0      0.0  0.0  0.000000   0.000
@@ -917,7 +917,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> Phi = Claim.american_option(strike=K, model=S, option_type="call")
         >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'Phi':
+        Claim 'Phi':
         t        0     1     2     3
         omega
         0      0.0  10.0  21.0  33.1
@@ -933,7 +933,7 @@ class Claim(StochasticProcess):
 
         >>> Phi = Claim.american_option(strike=K, model=S, option_type="put")
         >>> print(Phi)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'Phi':
+        Claim 'Phi':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1043,7 +1043,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1064,7 +1064,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1124,7 +1124,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1155,7 +1155,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1225,7 +1225,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1256,7 +1256,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1326,7 +1326,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1357,7 +1357,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1427,7 +1427,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1458,7 +1458,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1528,7 +1528,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1559,7 +1559,7 @@ class Claim(StochasticProcess):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1629,7 +1629,7 @@ class Claim(StochasticProcess):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1688,7 +1688,7 @@ class Claim(StochasticProcess):
 
         >>> asian_put = Claim.asian_option(strike=100, model=S, option_type="put", early_exercise=True, name="asian_put")
         >>> print(asian_put)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'asian_put':
+        Claim 'asian_put':
         t        0    1         2       3
         omega
         0      0.0  0.0  0.000000   0.000

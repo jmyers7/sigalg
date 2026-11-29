@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 class AsianOption(Claim):
     """Pass."""
 
-    _repr_name = "AsianOption"
-    _str_name = "Asian option"
+    # _repr_name = "AsianOption"
+    # _str_name = "Asian option"
 
     # --------------------- properties --------------------- #
 

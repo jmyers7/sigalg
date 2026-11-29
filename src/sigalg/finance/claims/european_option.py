@@ -13,8 +13,8 @@ if TYPE_CHECKING:
 class EuropeanOption(Claim):
     """A marker class for a European option."""
 
-    _repr_name = "EuropeanOption"
-    _str_name = "European option"
+    # _repr_name = "EuropeanOption"
+    # _str_name = "European option"
 
     # --------------------- properties --------------------- #
 

@@ -569,7 +569,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -590,7 +590,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -670,7 +670,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -701,7 +701,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -782,7 +782,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -813,7 +813,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -894,7 +894,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -925,7 +925,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1006,7 +1006,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1037,7 +1037,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1118,7 +1118,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1149,7 +1149,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1236,7 +1236,7 @@ class BinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1295,7 +1295,7 @@ class BinomialPricingModel(DiscretePricingModel):
 
         >>> asian_put = Claim.asian_option(strike=100, model=S, option_type="put", early_exercise=True, name="asian_put")
         >>> print(asian_put)  # doctest: +NORMALIZE_WHITESPACE
-        Asian option 'asian_put':
+        Claim 'asian_put':
         t        0    1         2       3
         omega
         0      0.0  0.0  0.000000   0.000

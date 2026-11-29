@@ -659,7 +659,7 @@ class TrinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -699,7 +699,7 @@ class TrinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -837,7 +837,7 @@ class TrinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -906,7 +906,7 @@ class TrinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1050,7 +1050,7 @@ class TrinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1119,7 +1119,7 @@ class TrinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
@@ -1261,7 +1261,7 @@ class TrinomialPricingModel(DiscretePricingModel):
         >>> K = 100
         >>> euro_call = Claim.european_option(model=S, strike=K, option_type="call", name="euro_call")
         >>> print(euro_call)  # doctest: +NORMALIZE_WHITESPACE
-        European option 'euro_call':
+        Claim 'euro_call':
         t        0    1    2     3
         omega
         0      0.0  0.0  0.0  33.1
@@ -1330,7 +1330,7 @@ class TrinomialPricingModel(DiscretePricingModel):
 
         >>> american_put = Claim.american_option(model=S, strike=K, option_type="put", name="american_put")
         >>> print(american_put)  # doctest: +NORMALIZE_WHITESPACE
-        American option 'american_put':
+        Claim 'american_put':
         t        0     1     2     3
         omega
         0      0.0   0.0   0.0   0.0
