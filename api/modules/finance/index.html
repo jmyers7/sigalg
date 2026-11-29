@@ -1991,7 +1991,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -2020,7 +2020,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -2152,7 +2152,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -2181,7 +2181,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -2313,7 +2313,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -2342,7 +2342,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -2564,7 +2564,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -2593,7 +2593,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -3079,7 +3079,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -3098,7 +3098,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -3220,7 +3220,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -3249,7 +3249,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -3381,7 +3381,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -3437,7 +3437,7 @@
     <p>Now define an Asian put option with early-exercise and the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">asian_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">asian_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;asian_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">asian_put</span><span class="p">)</span>
-<span class="go">Asian option &#39;asian_put&#39;:</span>
+<span class="go">Claim &#39;asian_put&#39;:</span>
 <span class="go">t        0    1         2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.000000   0.000</span>
@@ -3635,7 +3635,7 @@
 </code></pre></div>
     <p>Print the payoffs of the option.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">European option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t      0.0  0.5  1.0  1.5        2.0</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  0.0  10.763155</span>
@@ -3923,7 +3923,7 @@
     <div class="doc doc-contents ">
 
         <p>Compute the Black-Scholes formulas for the price or Greeks of a European call or put option.</p>
-<p>This method may be called either as a class method, in which case explicit parameters like the current price and time to maturity must be passed, or the method may be called on an instance of <code>BlackScholes</code> with an explict European option passed as the <code>claim</code> parameter.</p>
+<p>This method may be called either as a class method, in which case explicit parameters like the current price and time to maturity must be passed, or the method may be called on an instance of <code>BlackScholes</code> with an explict Claim passed as the <code>claim</code> parameter.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -3946,7 +3946,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The European option. If not given, the pricing parameters below must be given.</p>
+                <p>The Claim. If not given, the pricing parameters below must be given.</p>
               </div>
             </td>
             <td>
@@ -4054,7 +4054,7 @@
                 <code>greek</code>
             </td>
             <td>
-                  <code><span title="typing.Literal">Literal</span>[&#39;delta&#39;, &#39;theta&#39;, &#39;gamma&#39;] | None</code>
+                  <code><span title="typing.Literal">Literal</span>[&#39;delta&#39;, &#39;theta&#39;, &#39;gamma&#39;, &#39;vega&#39;] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4292,7 +4292,7 @@
 </code></pre></div>
     <p>Print the payoffs of the option.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">European option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t      0.0  0.5  1.0  1.5    2.0</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  0.0  11.99</span>
@@ -4590,7 +4590,7 @@
 </code></pre></div>
     <p>Print the payoffs of the option.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">European option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t      0.0  0.5  1.0  1.5        2.0</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  0.0  10.763155</span>
@@ -4642,7 +4642,7 @@
 
     <div class="doc doc-contents ">
 
-        <p>Compute the Delta-hedging portfolio for a given European option.</p>
+        <p>Compute the Delta-hedging portfolio for a given Claim.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -4825,7 +4825,7 @@
 </code></pre></div>
     <p>Print the payoffs of the option.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">European option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t      0.0  0.5  1.0  1.5        2.0</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  0.0  74.833844</span>
@@ -5392,7 +5392,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -5421,7 +5421,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -5608,7 +5608,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Phi</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">American option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  10.0  21.0  33.1</span>
@@ -5623,7 +5623,7 @@
     <p>Create an American put with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">Phi</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
-<span class="go">American option &#39;Phi&#39;:</span>
+<span class="go">Claim &#39;Phi&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -5795,7 +5795,7 @@
 <span class="gp">... </span>    <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_call_no_early&quot;</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_call_no_early</span><span class="p">)</span>
-<span class="go">Asian option &#39;Phi_call_no_early&#39;:</span>
+<span class="go">Claim &#39;Phi_call_no_early&#39;:</span>
 <span class="go">t        0    1    2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  16.025</span>
@@ -5812,7 +5812,7 @@
 <span class="gp">... </span>    <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_call_early&quot;</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_call_early</span><span class="p">)</span>
-<span class="go">Asian option &#39;Phi_call_early&#39;:</span>
+<span class="go">Claim &#39;Phi_call_early&#39;:</span>
 <span class="go">t        0    1          2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  5.0  10.333333  16.025</span>
@@ -5829,7 +5829,7 @@
 <span class="gp">... </span>    <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_put_no_early&quot;</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_put_no_early</span><span class="p">)</span>
-<span class="go">Asian option &#39;Phi_put_no_early&#39;:</span>
+<span class="go">Claim &#39;Phi_put_no_early&#39;:</span>
 <span class="go">t        0    1    2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0   0.000</span>
@@ -5846,7 +5846,7 @@
 <span class="gp">... </span>    <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_put_early&quot;</span>
 <span class="gp">... </span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_put_early</span><span class="p">)</span>
-<span class="go">Asian option &#39;Phi_put_early&#39;:</span>
+<span class="go">Claim &#39;Phi_put_early&#39;:</span>
 <span class="go">t        0    1         2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.000000   0.000</span>
@@ -5933,7 +5933,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -5962,7 +5962,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -6063,7 +6063,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -6092,7 +6092,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -6279,7 +6279,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">Phi_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_call</span><span class="p">)</span>
-<span class="go">European option &#39;Phi_call&#39;:</span>
+<span class="go">Claim &#39;Phi_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -6294,7 +6294,7 @@
     <p>Create a European put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">Phi_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Phi_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">Phi_put</span><span class="p">)</span>
-<span class="go">European option &#39;Phi_put&#39;:</span>
+<span class="go">Claim &#39;Phi_put&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0   0.0</span>
@@ -6381,7 +6381,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -6410,7 +6410,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -6896,7 +6896,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -6915,7 +6915,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -7006,7 +7006,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -7035,7 +7035,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -7136,7 +7136,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -7192,7 +7192,7 @@
     <p>Now define an Asian put option with early-exercise and the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">asian_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">asian_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">early_exercise</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;asian_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">asian_put</span><span class="p">)</span>
-<span class="go">Asian option &#39;asian_put&#39;:</span>
+<span class="go">Claim &#39;asian_put&#39;:</span>
 <span class="go">t        0    1         2       3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.000000   0.000</span>
@@ -7936,7 +7936,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -8003,7 +8003,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -8384,7 +8384,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -8451,7 +8451,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -9015,7 +9015,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -9053,7 +9053,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
@@ -9231,7 +9231,7 @@
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">euro_call</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;call&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;euro_call&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">euro_call</span><span class="p">)</span>
-<span class="go">European option &#39;euro_call&#39;:</span>
+<span class="go">Claim &#39;euro_call&#39;:</span>
 <span class="go">t        0    1    2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0  0.0  0.0  33.1</span>
@@ -9298,7 +9298,7 @@
     <p>Define an American put option with the same strike.</p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">american_put</span> <span class="o">=</span> <span class="n">Claim</span><span class="o">.</span><span class="n">american_option</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">,</span> <span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">option_type</span><span class="o">=</span><span class="s2">&quot;put&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;american_put&quot;</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">american_put</span><span class="p">)</span>
-<span class="go">American option &#39;american_put&#39;:</span>
+<span class="go">Claim &#39;american_put&#39;:</span>
 <span class="go">t        0     1     2     3</span>
 <span class="go">omega</span>
 <span class="go">0      0.0   0.0   0.0   0.0</span>
