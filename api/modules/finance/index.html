@@ -741,6 +741,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sigalg.finance.BinomialPricingModel.hedging_portfolio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-method"></code>&nbsp;hedging_portfolio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sigalg.finance.BinomialPricingModel.price" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2972,6 +2983,116 @@
 <span class="go">7      100.0  110.000000  100.000000   90.909091</span>
 <span class="go">8      100.0   90.909091  100.000000  110.000000</span>
 <span class="go">9      100.0  110.000000  121.000000  133.100000</span>
+</code></pre></div>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="sigalg.finance.BinomialPricingModel.hedging_portfolio" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-method"></code>            <span class="doc doc-object-name doc-function-name">hedging_portfolio</span>
+
+
+</h4>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">hedging_portfolio</span><span class="p">(</span><span class="n">claim</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Compute the Delta-hedging portfolio for a given Claim.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>claim</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="            Claim (sigalg.finance.claims.claim.Claim)" href="#sigalg.finance.Claim">Claim</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The contingent claim for which to compute the hedging portfolio.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>hedging_portfolio</code></td>            <td>
+                  <code><span title="tuple">tuple</span>[<a class="autorefs autorefs-internal" title="            StochasticProcess (sigalg.processes.base.stochastic_process.StochasticProcess)" href="../processes/#sigalg.processes.StochasticProcess">StochasticProcess</a>, <a class="autorefs autorefs-internal" title="            StochasticProcess (sigalg.processes.base.stochastic_process.StochasticProcess)" href="../processes/#sigalg.processes.StochasticProcess">StochasticProcess</a>, <a class="autorefs autorefs-internal" title="            StochasticProcess (sigalg.processes.base.stochastic_process.StochasticProcess)" href="../processes/#sigalg.processes.StochasticProcess">StochasticProcess</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Three processes <code>Delta</code>, <code>B</code>, and <code>V</code>. The first gives the number of units of the risky asset, the second gives the cash value of the position in the non-risky asset, and the third is the value process of the two-asset hedging portfolio.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">sigalg</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sa</span>
+</code></pre></div>
+    <p>Define a binomial pricing model.</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">S_0</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">K</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">100</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">sa</span><span class="o">.</span><span class="n">Time</span><span class="o">.</span><span class="n">discrete</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">sa</span><span class="o">.</span><span class="n">BinomialPricingModel</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">initial_price</span><span class="o">=</span><span class="n">S_0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">up_factor</span><span class="o">=</span><span class="n">u</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">down_factor</span><span class="o">=</span><span class="n">d</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">risk_free_rate</span><span class="o">=</span><span class="n">r</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;enum&quot;</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">index</span><span class="o">=</span><span class="n">T</span><span class="p">,</span>
+<span class="gp">... </span><span class="p">)</span>
+</code></pre></div>
+    <p>Define a European call option and compute the Delta-hedging portfolio.</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">Phi</span> <span class="o">=</span> <span class="n">sa</span><span class="o">.</span><span class="n">Claim</span><span class="o">.</span><span class="n">european_option</span><span class="p">(</span><span class="n">strike</span><span class="o">=</span><span class="n">K</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">S</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Delta</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">V</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">hedging_portfolio</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
+</code></pre></div>
+    <p>Since the hedging portfolio is self-financing, its discounted value process is the integral of the Delta-process against the discounted price process. We check this.</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">R</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">risk_free_gross_return</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">V_discount</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">gross_return</span><span class="o">=</span><span class="n">R</span><span class="p">)</span><span class="o">.</span><span class="n">drop_last</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S_discount</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">discount</span><span class="p">(</span><span class="n">gross_return</span><span class="o">=</span><span class="n">R</span><span class="p">)</span><span class="o">.</span><span class="n">drop_last</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">V_discount</span><span class="p">,</span> <span class="n">Delta</span><span class="o">.</span><span class="n">ito_integral</span><span class="p">(</span><span class="n">S_discount</span><span class="p">))</span>
+<span class="go">True</span>
+</code></pre></div>
+    <p>The expectation of the sum of the discounted final portfolio value and the theoretical price recovers the theoretical price. We check this.</p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">price</span><span class="p">(</span><span class="n">Phi</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Q</span> <span class="o">=</span> <span class="n">S</span><span class="o">.</span><span class="n">emm</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">V_T</span> <span class="o">=</span> <span class="n">V</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">((</span><span class="n">V_T</span> <span class="o">/</span> <span class="n">R</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="n">price</span><span class="p">)</span><span class="o">.</span><span class="n">expectation</span><span class="p">(</span><span class="n">measure</span><span class="o">=</span><span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">price</span><span class="p">)</span>
+<span class="go">True</span>
 </code></pre></div>
 
 
@@ -7792,7 +7913,7 @@
 
     <div class="doc doc-contents ">
 
-        <p>Pass.</p>
+        <p>Not implemented for trinomial models.</p>
 
 
     </div>
@@ -8086,7 +8207,7 @@
 
     <div class="doc doc-contents ">
 
-        <p>Pass.</p>
+        <p>Not implemented for trinomial models.</p>
 
 
     </div>
@@ -9381,7 +9502,7 @@
 
     <div class="doc doc-contents ">
 
-        <p>Pass.</p>
+        <p>Not implemented for trinomial models.</p>
 
 
     </div>
