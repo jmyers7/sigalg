@@ -1404,19 +1404,19 @@ class TrinomialPricingModel(DiscretePricingModel):
         return claim._pricing_data[theta].exercise_time
 
     def delta(self, *args, **kwargs) -> None:
-        """Pass."""
+        """Not implemented for trinomial models."""
         raise NotImplementedError(
             "Trinomial models are not complete. Delta processes do not exist."
         )
 
     def B(self, *args, **kwargs) -> None:
-        """Pass."""
+        """Not implemented for trinomial models."""
         raise NotImplementedError(
             "Trinomial models are not complete. 'B' processes do not exist."
         )
 
     def replicating_portfolio(self, *args, **kwargs) -> None:
-        """Pass."""
+        """Not implemented for trinomial models."""
         raise NotImplementedError(
             "Trinomial models are not complete. Replicating portfolios do not exist."
         )
