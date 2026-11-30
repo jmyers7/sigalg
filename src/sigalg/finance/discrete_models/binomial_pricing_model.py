@@ -1359,6 +1359,86 @@ class BinomialPricingModel(DiscretePricingModel):
             claim._pricing_data.continuation_process,
         )
 
+    def hedging_portfolio(
+        self, claim: Claim, **kwargs
+    ) -> tuple[
+        StochasticProcess,
+        StochasticProcess,
+        StochasticProcess,
+    ]:
+        """Compute the Delta-hedging portfolio for a given Claim.
+
+        Parameters
+        ----------
+        claim : Claim
+            The contingent claim for which to compute the hedging portfolio.
+
+        Returns
+        -------
+        hedging_portfolio : tuple[StochasticProcess, StochasticProcess, StochasticProcess,]
+            Three processes `Delta`, `B`, and `V`. The first gives the number of units of the risky asset, the second gives the cash value of the position in the non-risky asset, and the third is the value process of the two-asset hedging portfolio.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> import sigalg as sa
+
+        Define a binomial pricing model.
+
+        >>> S_0, u, d, r, K = 100, 1.1, 0.9, 0.05, 100
+        >>> T = sa.Time.discrete(length=3)
+        >>> S = sa.BinomialPricingModel.generate(
+        ...     initial_price=S_0,
+        ...     up_factor=u,
+        ...     down_factor=d,
+        ...     risk_free_rate=r,
+        ...     mode="enum",
+        ...     index=T,
+        ... )
+
+        Define a European call option and compute the Delta-hedging portfolio.
+
+        >>> Phi = sa.Claim.european_option(strike=K, model=S)
+        >>> Delta, B, V = S.hedging_portfolio(Phi)
+
+        Since the hedging portfolio is self-financing, its discounted value process is the integral of the Delta-process against the discounted price process. We check this.
+
+        >>> R = S.risk_free_gross_return
+        >>> V_discount = V.discount(gross_return=R).drop_last()
+        >>> S_discount = S.discount(gross_return=R).drop_last()
+        >>> np.allclose(V_discount, Delta.ito_integral(S_discount))
+        True
+
+        The expectation of the sum of the discounted final portfolio value and the theoretical price recovers the theoretical price. We check this.
+
+        >>> price = S.price(Phi)
+        >>> Q = S.emm()
+        >>> V_T = V[3]
+        >>> np.allclose((V_T / R**3 + price).expectation(measure=Q).item(), price)
+        True
+        """
+        if self.mode == "sim":
+            raise NotImplementedError(
+                "The 'replicating_portfolio' method is not yet implemented in 'sim' mode."
+            )
+
+        self._compute_pricing_data(claim=claim)
+
+        R = self.risk_free_gross_return
+        Delta = claim._pricing_data.Delta
+        S_discount = self.discount(gross_return=R).drop_last()
+
+        V_drop = Delta.ito_integral(S_discount).discount(gross_return=1 / R)
+        B = (V_drop - self.drop_last() * Delta).with_name("B")
+
+        V = V_drop.insert_rv(
+            time=self.time[-1],
+            rv=R * B.last_rv + self.last_rv * Delta.last_rv,
+            name="V",
+        )
+
+        return Delta, B, V
+
     def _compute_pricing_data(self, claim: Claim, **kwargs) -> None:
         from ..claims.claim import Claim
 
