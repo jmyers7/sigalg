@@ -21,7 +21,7 @@ ax.set_xlabel("t")
 ax.set_ylabel("s")
 ax.view_init(elev=25, azim=-160)
 fig.suptitle(
-    "Black-Scholes price function $f(s,t)$\nfor a European call with strike $K=50$"
+    "Black-Scholes price function $f(t,s)$\nfor a European call with strike $K=50$"
 )
 plt.tight_layout()
 plt.show()
