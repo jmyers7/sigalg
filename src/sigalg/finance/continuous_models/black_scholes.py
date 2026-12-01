@@ -1021,6 +1021,51 @@ class BlackScholes(ContinuousPricingModel):
             name="Theta",
         )
 
+    def gamma(self, claim: EuropeanOption, **kwargs) -> StochasticProcess:
+        """Compute the gamma process of a European call or put option.
+
+        Parameters
+        ----------
+        claim : EuropeanOption
+            The contingent claim whose gamma process is desired.
+
+        Returns
+        -------
+        gamma : StochasticProcess
+            The gamma process of the claim.
+        """
+        from ...processes.base.stochastic_process import StochasticProcess
+        from ..claims.european_option import EuropeanOption
+
+        if not isinstance(claim, EuropeanOption):
+            raise TypeError("The claim must be an instance of EuropeanOption")
+
+        K, r, sigma = (claim.strike, self.risk_free_rate, self.volatility)
+
+        s = np.array(self)
+        t = self.index[-1] - np.array(self.index)
+
+        theta_arr = BlackScholes.formula(
+            t=t,
+            S=s,
+            K=K,
+            r=r,
+            sigma=sigma,
+            option_type=claim.option_type,
+            greek="gamma",
+        )
+
+        data = pd.DataFrame(theta_arr, index=self.domain.data, columns=self.index.data)
+
+        return StochasticProcess._from_validated(
+            data=data,
+            sig_alg=self.sig_alg,
+            measure=self.measure,
+            index_kind="Time",
+            index_name=self.index_name,
+            name="Gamma",
+        )
+
     # --------------------- simulation methods --------------------- #
 
     def _simulation_subclass_hook(self) -> pd.DataFrame:
