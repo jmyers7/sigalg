@@ -126,22 +126,29 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
 
     @staticmethod
     def generator(func):
-        """Decorator that handles common setup and execution for generation methods."""  # noqa: D401
+        """Decorator that handles common setup and execution for generation methods.
+
+        The signature of `func` should be `func(cls, subclass_specific_kwargs, mode, n_trajectories, domain_name, index, length, name, random_state, **kwargs)`. See the `generate` method in `IIDProcess` for an example.
+        """  # noqa: D401
+        sig = inspect.signature(func)
 
         @wraps(func)
         def wrapper(
-            cls,
-            *args,  # Subclass-specific parameters should be defined in the subclass's generate method signature
-            process_params: dict[str, dict] | None = None,
-            mode: Literal["enum", "sim"] = "sim",
-            n_trajectories: int | None = None,
-            domain_name: Hashable | None = None,
-            index: IndexLike | None = None,
-            length: int | None = None,
-            name: Hashable | None = None,
-            random_state: int | np.random.Generator | None = None,
-            **kwargs,
+            *args, **kwargs
         ) -> StochasticProcess | tuple[StochasticProcess, ...]:
+            bound = sig.bind(*args, **kwargs)
+            bound.apply_defaults()
+
+            cls = bound.arguments["cls"]
+            process_params = bound.arguments.get("process_params")
+            mode = bound.arguments.get("mode")
+            n_trajectories = bound.arguments.get("n_trajectories")
+            domain_name = bound.arguments.get("domain_name")
+            index = bound.arguments.get("index")
+            length = bound.arguments.get("length")
+            name = bound.arguments.get("name")
+            random_state = bound.arguments.get("random_state")
+
             index, random_state = cls._validate_and_return_generation_params(
                 index=index,
                 length=length,
@@ -160,13 +167,11 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
                 processes = []
 
                 for n, parameters in enumerate(process_params.values(), 1):
-                    subclass_kwargs = func(cls, mode=mode, **parameters, **kwargs)
+                    subclass_kwargs = func(*args, **parameters, **kwargs)
 
                     name = parameters.get("name")
                     if name is None:
-                        name = (
-                            inspect.signature(func).parameters["name"].default + f"_{n}"
-                        )
+                        name = sig.parameters["name"].default + f"_{n}"
 
                     process = cls.__new__(cls)
                     process.domain_kind = "SampleSpace"
@@ -193,10 +198,10 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
                     return cls._multiple_simulation_logic(processes)
 
             else:
-                subclass_kwargs = func(cls, *args, mode=mode, **kwargs)
+                subclass_kwargs = func(*args, **kwargs)
 
                 if name is None:
-                    name = inspect.signature(func).parameters["name"].default
+                    name = sig.parameters["name"].default
 
                 process = cls.__new__(cls)
                 process.domain_kind = "SampleSpace"
@@ -222,57 +227,45 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
 
         return classmethod(wrapper)
 
-    # TODO: add input validation
-    @classmethod
-    def from_time(
-        cls,
-        time: Time | None = None,
-        n_trajectories: int | None = None,
-        process: StochasticProcess | None = None,
-        name: Hashable | None = None,
-    ) -> StochasticProcess:
-        """Pass."""
-        from ...core.measures.probability_measure import ProbabilityMeasure
-        from ...core.spaces.sample_space import SampleSpace
-
-        if process is not None and time is None:
-            time = process.time
-            domain, sig_alg, measure = process.prob_space
-        elif process is None and time is not None:
-            if n_trajectories is None:
-                raise TypeError("If time is given, so must n_trajectories.")
-            domain = SampleSpace.from_sequence(size=n_trajectories)
-            measure = ProbabilityMeasure.uniform(domain)
-            sig_alg = measure.sig_alg
-
-        data = pd.DataFrame(
-            [time.data] * len(domain), index=domain.data, columns=time.data
-        )
-
-        if name is None:
-            name = time.name + "_process"
-
-        return cls._from_validated(
-            data=data,
-            sig_alg=sig_alg,
-            measure=measure,
-            index_kind="Time",
-            index_name=time.name,
-            name=name,
-        )
-
     @generator
-    def generate(cls) -> StochasticProcess | tuple[StochasticProcess, ...]:
+    def generate(
+        cls,
+        *,
+        mode: Literal["enum", "sim"] = "sim",
+        n_trajectories: int | None = None,
+        domain_name: Hashable | None = None,
+        index: IndexLike | None = None,
+        length: int | None = None,
+        name: Hashable = "X",
+        random_state: int | np.random.Generator | None = None,
+    ) -> StochasticProcess | tuple[StochasticProcess, ...]:
         """Generate trajectories of the stochastic process by either exhaustive enumeration or Monte Carlo simulation.
 
-        This is an abstract method that must be implemented in subclasses. It should validate any subclass-specific parameters, pack them into a dictionary, and return the dictionary. Provided that the user decorates with the `@generator` decorator, the base class will handle the rest of the generation logic. The implementation of the `generate` method in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
+        This is an abstract method that must be implemented in subclasses. It should validate any subclass-specific parameters, pack them into a dictionary, and return the dictionary. Provided that the subclass decorates its `generate` method with the `@generator` decorator, the base class will handle the rest of the generation logic. The implementation of the `generate` method in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
+
+        Parameters
+        ----------
+        mode : Literal["enum", "sim"], default="sim"
+            Whether to generate trajectories by exhaustive enumeration or Monte Carlo simulation.
+        n_trajectories : int | None, default=None
+            The number of trajectories to simulate. This parameter is ignored if the generation mode is set to `enum`.
+        domain_name : Hashable | None, default=None
+            The name of the domain. If `None`, a default will be generated.
+        index : IndexLike | None, default=None
+            The index of the stochastic process. One of `index` or `length` must be provided; if both are provided, the length of `index` must match `length`.
+        length : int | None, default=None
+            The length of the trajectories of the stochastic process. One of `index` or `length` must be provided; if both are provided, the length of `index` must match `length`. Continuous-time subclasses omit this parameter.
+        name : Hashable, default="X"
+            The name of the stochastic process.
+        random_state : int | np.random.Generator | None, default=None
+            An optional random state for reproducibility.
 
         Returns
         -------
-        result : dict[str, object]
-            A dictionary containing the names of the subclass-specific parameters and their values.
+        process : StochasticProcess | tuple[StochasticProcess, ...]
+            An instance of the subclass carrying the generated trajectories, or a tuple of such instances if the subclass supports generating several processes at once.
         """
-        raise NotImplementedError("Not implemented.")
+        raise NotImplementedError(f"Generation is not implemented for {cls.__name__}.")
 
     def regenerate(self) -> None:
         """Regenerate the trajectories of the stochastic process using the current parameters.
@@ -317,9 +310,17 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
         3      0.09
         """
         self_dict = {
-            key[1:] if key.startswith("_") else key: value
+            key: value
             for key, value in self.__dict__.items()
+            if not key.startswith("_")
         }
+        self_dict.update(
+            {
+                key[1:]: value
+                for key, value in self.__dict__.items()
+                if key.startswith("_")
+            }
+        )
 
         generate_params = list(inspect.signature(type(self).generate).parameters)
         params = {
@@ -335,6 +336,46 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
             ) from e
 
         self.__dict__.update(new_process.__dict__)
+        self.__dict__.pop("_fit_info", None)
+
+    # TODO: add input validation
+    @classmethod
+    def from_time(
+        cls,
+        time: Time | None = None,
+        n_trajectories: int | None = None,
+        process: StochasticProcess | None = None,
+        name: Hashable | None = None,
+    ) -> StochasticProcess:
+        """Pass."""
+        from ...core.measures.probability_measure import ProbabilityMeasure
+        from ...core.spaces.sample_space import SampleSpace
+
+        if process is not None and time is None:
+            time = process.time
+            domain, sig_alg, measure = process.prob_space
+        elif process is None and time is not None:
+            if n_trajectories is None:
+                raise TypeError("If time is given, so must n_trajectories.")
+            domain = SampleSpace.from_sequence(size=n_trajectories)
+            measure = ProbabilityMeasure.uniform(domain)
+            sig_alg = measure.sig_alg
+
+        data = pd.DataFrame(
+            [time.data] * len(domain), index=domain.data, columns=time.data
+        )
+
+        if name is None:
+            name = time.name + "_process"
+
+        return cls._from_validated(
+            data=data,
+            sig_alg=sig_alg,
+            measure=measure,
+            index_kind="Time",
+            index_name=time.name,
+            name=name,
+        )
 
     # --------------------- enumeration methods --------------------- #
 
@@ -421,10 +462,29 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
 
         This method is not meant to be overriden by subclasses. Leave it as is.
         """  # noqa: D401
+        return self._attach_trajectories(self._simulation_subclass_hook())
+
+    def _simulation_subclass_hook() -> pd.DataFrame:
+        """Abstract hook for simulation logic.
+
+        This method must be implemented in subclasses to define how to simulate trajectories. It will use any subclass-specific attributes of `self` to generate a `pd.DataFrame` whose rows are trajectories of the stochastic process.
+
+        The implementation of `_simulation_subclass_hook` in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
+
+        Returns
+        -------
+        trajectories : pd.DataFrame
+            A data frame containing the trajectories of the stochastic process.
+        """
+        raise NotImplementedError("Not implemented.")
+
+    def _attach_trajectories(self, mapping: pd.DataFrame) -> StochasticProcess:
+        """Attach a data frame of trajectories to `self`, equipping the sample space with the uniform (empirical) probability measure, and return `self`.
+
+        This method is not meant to be overriden by subclasses. Leave it as is.
+        """  # noqa: D401
         from ...core.measures.probability_measure import ProbabilityMeasure
         from ...validation.mapping_validator import MappingValidator
-
-        mapping = self._simulation_subclass_hook()
 
         v = MappingValidator(
             mapping=mapping,
@@ -442,20 +502,6 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
         self.kind = "any"
 
         return self
-
-    def _simulation_subclass_hook() -> pd.DataFrame:
-        """Abstract hook for simulation logic.
-
-        This method must be implemented in subclasses to define how to simulate trajectories. It will use any subclass-specific attributes of `self` to generate a `pd.DataFrame` whose rows are trajectories of the stochastic process.
-
-        The implementation of `_simulation_subclass_hook` in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
-
-        Returns
-        -------
-        trajectories : pd.DataFrame
-            A data frame containing the trajectories of the stochastic process.
-        """
-        raise NotImplementedError("Not implemented.")
 
     @classmethod
     def _multiple_simulation_logic(
@@ -855,6 +901,11 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
         """
         from ...core.indices.time import Time
 
+        if not self.time.is_discrete:
+            raise AttributeError(
+                f"The length of a {type(self)._str_name} cannot be set, since it is a "
+                "continuous-time process. Set the `time` property instead."
+            )
         if self.length == value:
             return
         self._index = Time.discrete(length=value)
