@@ -42,7 +42,6 @@ dependencies = [
     "matplotlib",
     "pydantic",
     "xarray",
-    "mkdocs-material[imaging]>=9.7.1",
 ]
 
 [dependency-groups]
@@ -52,7 +51,7 @@ dev = [
     "mypy",
     "ruff",
     "ipykernel",
-    "mkdocs-material>=9.7.1",
+    "mkdocs-material[imaging]>=9.7.1",
     "mkdocstrings[python]>=1.0.3",
     "nbmake>=1.5.5",
     "seaborn",
@@ -73,10 +72,10 @@ addopts = [
     "--doctest-modules",
     "--nbmake",
     "--tb=short",
-    "--cov=sigalg",
-    "--cov-report=xml",
-    "--cov-report=lcov",
-    "--cov-report=term-missing",
+    # "--cov=sigalg",
+    # "--cov-report=xml",
+    # "--cov-report=lcov",
+    # "--cov-report=term-missing",
 ]
 markers = [
     "unit: marks tests as unit tests",
