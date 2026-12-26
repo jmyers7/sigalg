@@ -462,29 +462,10 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
 
         This method is not meant to be overriden by subclasses. Leave it as is.
         """  # noqa: D401
-        return self._attach_trajectories(self._simulation_subclass_hook())
-
-    def _simulation_subclass_hook() -> pd.DataFrame:
-        """Abstract hook for simulation logic.
-
-        This method must be implemented in subclasses to define how to simulate trajectories. It will use any subclass-specific attributes of `self` to generate a `pd.DataFrame` whose rows are trajectories of the stochastic process.
-
-        The implementation of `_simulation_subclass_hook` in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
-
-        Returns
-        -------
-        trajectories : pd.DataFrame
-            A data frame containing the trajectories of the stochastic process.
-        """
-        raise NotImplementedError("Not implemented.")
-
-    def _attach_trajectories(self, mapping: pd.DataFrame) -> StochasticProcess:
-        """Attach a data frame of trajectories to `self`, equipping the sample space with the uniform (empirical) probability measure, and return `self`.
-
-        This method is not meant to be overriden by subclasses. Leave it as is.
-        """  # noqa: D401
         from ...core.measures.probability_measure import ProbabilityMeasure
         from ...validation.mapping_validator import MappingValidator
+
+        mapping = self._simulation_subclass_hook()
 
         v = MappingValidator(
             mapping=mapping,
@@ -502,6 +483,20 @@ class StochasticProcess(RandomVector, ProcessTransformMethods):
         self.kind = "any"
 
         return self
+
+    def _simulation_subclass_hook() -> pd.DataFrame:
+        """Abstract hook for simulation logic.
+
+        This method must be implemented in subclasses to define how to simulate trajectories. It will use any subclass-specific attributes of `self` to generate a `pd.DataFrame` whose rows are trajectories of the stochastic process.
+
+        The implementation of `_simulation_subclass_hook` in the subclass `IIDProcess` is a good template to review to help understand the needed steps.
+
+        Returns
+        -------
+        trajectories : pd.DataFrame
+            A data frame containing the trajectories of the stochastic process.
+        """
+        raise NotImplementedError("Not implemented.")
 
     @classmethod
     def _multiple_simulation_logic(
