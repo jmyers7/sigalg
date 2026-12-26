@@ -14,7 +14,6 @@ if TYPE_CHECKING:
     from collections.abc import Hashable
 
     from scipy.stats._distn_infrastructure import rv_frozen
-    from scipy.stats._multivariate import multinomial_frozen
 
     from ...core.measures.probability_measure import ProbabilityMeasure
     from ...core.spaces.domain import Domain
@@ -87,8 +86,9 @@ class IIDProcess(StochasticProcess):
     @StochasticProcess.generator
     def generate(
         cls,
-        distribution: rv_frozen | multinomial_frozen,
+        distribution: rv_frozen,
         support: list | dict | None = None,
+        *,
         mode: Literal["enum", "sim"] = "sim",
         n_trajectories: int | None = None,
         domain_name: Hashable | None = None,
@@ -96,12 +96,13 @@ class IIDProcess(StochasticProcess):
         length: int | None = None,
         name: Hashable = "X",
         random_state: int | np.random.Generator | None = None,
-    ) -> dict[str, object]:
+        **kwargs,
+    ) -> IIDProcess:
         """Generate trajectories of the IID process by either exhaustive enumeration or Monte Carlo simulation.
 
         Parameters
         ----------
-        distribution : rv_frozen | multinomial_frozen
+        distribution : rv_frozen
             A frozen random variable from scipy.stats representing the common distribution of the IID process.
         support : list | dict | None, default=None
             Either a list containing the support of `distribution`, a dictionary mapping the support to a "new" support, or `None` if the support of the distribution is infinite. See the Examples section below for usage.
@@ -122,8 +123,8 @@ class IIDProcess(StochasticProcess):
 
         Returns
         -------
-        info : dict[str, object]
-            A dictionary containing the names of the IIDProcess-specific parameters and their values.
+        process : IIDProcess
+            The IID process with generated trajectories.
 
         Examples
         --------
@@ -201,11 +202,10 @@ class IIDProcess(StochasticProcess):
         9       1  2  1
         """
         from scipy.stats._distn_infrastructure import rv_frozen
-        from scipy.stats._multivariate import multinomial_frozen
 
-        if not isinstance(distribution, rv_frozen | multinomial_frozen):
+        if not isinstance(distribution, rv_frozen):
             raise TypeError(
-                "distribution must be an instance of rv_frozen or multinomial_frozen from scipy.stats."
+                "distribution must be a frozen scipy.stats distribution (an instance of rv_frozen)."
             )
         if support is not None and not isinstance(support, list | dict):
             raise TypeError("If given, support must be a list or dict.")
@@ -215,12 +215,12 @@ class IIDProcess(StochasticProcess):
     # --------------------- properties --------------------- #
 
     @property
-    def distribution(self) -> rv_frozen | multinomial_frozen:
+    def distribution(self) -> rv_frozen:
         """Get the distribution of the IID process.
 
         Returns
         -------
-        distribution : rv_frozen | multinomial_frozen
+        distribution : rv_frozen
             The distribution of the IID process.
         """
         return self._distribution
@@ -310,8 +310,6 @@ class IIDProcess(StochasticProcess):
         6          0.046875
         7          0.015625
         """
-        from scipy.stats._multivariate import multinomial_frozen
-
         from ...core.measures.probability_measure import ProbabilityMeasure
 
         if isinstance(self.support, dict):
@@ -320,10 +318,8 @@ class IIDProcess(StochasticProcess):
         else:
             values = self.data.values
 
-        if isinstance(self.distribution, multinomial_frozen):
-            element_wise_probabilities = self.distribution.p[values]
-        else:
-            element_wise_probabilities = self.distribution.pmf(values)
+        element_wise_probabilities = self.distribution.pmf(values)
+
         probabilities = pd.Series(
             data=np.prod(element_wise_probabilities, axis=1),
             index=domain.data,
@@ -346,14 +342,10 @@ class IIDProcess(StochasticProcess):
         trajectories : pd.DataFrame
             A DataFrame containing the simulated trajectories as rows and time points as columns.
         """
-        from scipy.stats._multivariate import multinomial_frozen
-
         trajectories = self.distribution.rvs(
             size=(self._n_trajectories, len(self._index)),
             random_state=self._random_state,
         )
-        if isinstance(self.distribution, multinomial_frozen):
-            trajectories = trajectories.argmax(axis=-1)
 
         result = pd.DataFrame(data=trajectories, columns=self._index.data)
 
