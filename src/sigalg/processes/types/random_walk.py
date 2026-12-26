@@ -25,8 +25,6 @@ class RandomWalk(StochasticProcess):
 
     The constructor is not intended for direct usage. Instead, user's should call the `generate` method. See the Examples section below.
 
-    See the Notes section below for the mathematical details.
-
     Examples
     --------
     >>> from math import comb
